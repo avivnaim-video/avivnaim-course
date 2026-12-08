@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אביב נעים - הדרכה לשיווק פשוט בסושיאל</title>
+<style>
+:root{--ink:#e8edf5;--muted:#9aa7bd;--line:#2a3a57;--bg:#111c2e;--card:#17243b;--accent:#d8893c;--accent-soft:#2b2f3f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI","Heebo",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+header{background:#0b1424;color:#e8edf5;padding:22px 20px}
+header h1{margin:0 0 2px;font-size:1.5rem}
+header p{margin:0;color:#d6d3cd;font-size:.95rem}
+.layout{display:flex;gap:28px;max-width:1100px;margin:0 auto;padding:20px;align-items:flex-start}
+aside{width:260px;flex-shrink:0;position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-height:calc(100vh - 32px);overflow:auto}
+aside .ch{margin-bottom:10px}
+aside .ch>a{font-weight:700;color:var(--ink);text-decoration:none;display:block;margin-bottom:2px}
+aside ul{list-style:none;margin:0;padding:0 10px 0 0;border-right:2px solid var(--line)}
+aside li a{display:block;padding:3px 8px;color:var(--muted);text-decoration:none;font-size:.92rem;border-radius:6px}
+aside li a:hover{color:var(--ink);background:var(--accent-soft)}
+aside a.active{color:var(--accent)!important;background:var(--accent-soft)}
+main{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px}
+main h2{margin:0 0 8px;font-size:1.6rem;border-bottom:2px solid var(--accent);padding-bottom:8px}
+main h3{font-size:1.1rem;margin:22px 0 6px}
+main p{margin:10px 0}
+.crumb{color:var(--muted);font-size:.9rem;margin:0 0 6px}
+.menu-btn{display:none;width:100%;margin:0 0 12px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;text-align:right}
+.video{width:100%;max-width:360px;aspect-ratio:9/16;margin:16px 0;border-radius:12px;overflow:hidden;background:#000}
+.video iframe{width:100%;height:100%;border:0}
+.soon{background:var(--accent-soft);border:1px dashed var(--accent);color:var(--accent);border-radius:12px;padding:14px 18px;margin:14px 0;font-weight:600}
+.social{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.social a,.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:.95rem}
+.social a{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;font-weight:500}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+textarea{width:100%;min-height:120px;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:8px;background:var(--bg);color:var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px;padding-top:16px;border-top:1px solid var(--line)}
+.pager a{color:var(--accent);text-decoration:none;font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:20px}
+@media (max-width:800px){
+  .layout{flex-direction:column;padding:12px;gap:12px}
+  aside{display:none;width:100%;position:static;max-height:none}
+  aside.open{display:block}
+  .menu-btn{display:block}
+  main{padding:18px}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>אביב נעים - וידאו לעסקים</h1>
+  <p>שיווק פשוט בסושיאל: מבוא, יצירתיות, צילום, תוכן, עריכה ועוד, במקום אחד.</p>
+</header>
+
+<div class="layout">
+  <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sidebar">רשימת השיעורים ▾</button>
+  <aside id="sidebar" aria-label="רשימת השיעורים"></aside>
+  <main id="main"></main>
+</div>
+
+<footer>אביב נעים · וידאו לעסקים</footer>
+
+<script>
+const BOOKING_URL = "https://wa.me/972528257269?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%91%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%91%D7%9E%D7%AA%D7%A0%D7%94";
+const WA_QUIET_URL = "https://chat.whatsapp.com/I47W5zXKwwCAytRYsIpbBU";
+const WA_CONTENT_URL = "https://chat.whatsapp.com/I47W5zXKwwCAytRYsIpbBU";
+
+const SOCIAL = [
+  ["אינסטגרם", "https://www.instagram.com/avivnaim.video"], ["פייסבוק", "https://www.facebook.com/avivnaimvideo"], ["יוטיוב", "https://www.youtube.com/@avivnaim"], ["טיקטוק", "https://www.tiktok.com/@avivnaim"]
+];
+
+const data = [
+  { id:"welcome", title:"ברוכים הבאים", blocks:[{v:"D2p2theFpQg"},
+      {p:"ברוכים הבאים להדרכת שיווק בוידאו! כאן תמצאו את כל התכנים במקום אחד, מסודרים לפי נושאים."},
+      {p:"מה תלמדו: שיווק, צילום, עריכה ויצירת תוכן לעסק."},
+      {h:"הרשתות שלי"},
+      {p:"אשמח להיות חבר שלכם. הצטרפו אליי ועקבו ברשתות החברתיות כדי לקבל ידע ועדכונים בנושאים של שיווק, צילום, עריכה והתנהלות ברשתות החברתיות... ועוד!"},
+      {social:true},
+      {p:"אני זמין לכל שאלה, הבנה ותובנה. אשמח לשמוע מכם."}, {p:"מספר הטלפון שלי: 052-8257269"}, {btn:{show:true, label:"שלחו לי הודעה בוואטסאפ", url:"https://wa.me/972528257269"}}
+    ], lessons:[
+    { id:"before", title:"לפני שנתחיל", blocks:[
+      {p:"לפני שנתחיל - צפו בסרטון הזה - ותבדקו אם אתם מזדהים."},
+      {v:"T5DqJA6tya4"}
+    ]}
+  ]},
+
+  { id:"intro", title:"מבוא לשיווק", blocks:[{v:"4xOoxEhBeJU"}], lessons:[
+    { id:"truth", title:"האמת הרוחנית על שיווק", blocks:[
+      {p:"שיווק הוא הרבה יותר מצורך עסקי. דרך העסק והשיווק אנחנו מתפתחים וגדלים כבני אדם."},
+      {p:"לפני שנתחיל בהדרכה - צפו בסרטון הזה."},
+      {v:"2kKeQ8dwpvo"},
+      {p:"שיווק זה הדרך שלנו להגדיל את מרחב הפעולה שלנו בעולם הזה. אנחנו שולחים גלים אל העולם. את המסר שלנו, הערך שלנו, את הזהות שלנו. והעולם מטבעו משיב באהבה. אנחנו רק צריכים לעשות השתדלות וצעדים קטנים."},
+      {p:"כמו שאתם רואים. שיווק זה האוויר לנשימה של כל עסק - והאוויר צריך לזרום פנימה והחוצה"},
+      {ask:{q:"כתבו לי פה מה זה אומר בשבילכם “שיווק לעסק”", id:"truth"}},
+      {theory:["המודל הקלאסי של שיווק נקרא 4P: מוצר (Product), מחיר (Price), מקום (Place) וקידום (Promotion). המודל פורסם על ידי ג'רום מקארתי בשנות ה-60, ועדיין משמש בסיס לחשיבה על שיווק.", "השיווק המודרני מוסיף לתמונה את הקשר עם הלקוח לאורך זמן. במקום למכור פעם אחת, העסק בונה אמון, ומכאן חשיבותה של תקשורת רציפה."]}
+    ]},
+    { id:"why", title:"בשביל מה צריך שיווק?", blocks:[
+      {p:"המילה “שיווק” מגיעה מהמילה “שוק” - המרחב שבו נמצאים קונים ומוכרים. לקונים יש צורך או בעיה, והמוכרים הם אלה שמציעים פתרון."},
+      {p:"בסרטון הזה נדבר על איך התקשורת שלנו אל העולם היא המינימום שאנחנו חייבים לעשות בשביל לשמור על הקשר שלנו עם הלקוחות ולהזמין לקוחות חדשים."},
+      {v:"rxTSlUY_oKw"},
+      {theory:["בשיווק מקובל לתאר את מסע הלקוח במודל AIDA: תשומת לב (Attention), עניין (Interest), רצון (Desire) ופעולה (Action). כל שלב דורש סוג אחר של תוכן.", "אפקט החשיפה החוזרת, שתיאר הפסיכולוג רוברט זאיונץ ב-1968, מראה שאנשים נוטים לחבב גירויים מוכרים יותר. כלומר, חשיפה חוזרת עוזרת לבניית אמון, גם בלי לומר דבר חדש."]}
+    ]},
+    { id:"quality", title:"איכות או כמות?", blocks:[
+      {p:"כשמדובר במוצר או השירות שלכם - כמובן שצריך לשאוף לאיכות הגבוהה ביותר."},
+      {p:"כשמדובר בשיווק - האיכות היא בחשיבות הרבה יותר נמוכה ממה שאתם חושבים. מה שחשוב זה הכמות של האפיקים שבהם אתם משדרים את התקשורת שלכם לעולם, והתדירות שבה אתם מתקשרים עם העולם."},
+      {v:"R9yFhzfulYI"},
+      {h:"מטלה"},
+      {p:"כתבו את התדירות שבה אתם מסוגלים (!) ומתחייבים להוציא תקשורות החוצה. 4 תקשורות בחודש? אולי 6? אולי 8? או יותר. זוהי החלטה שלכם! וכל מספר שתחליטו זה מצויין. העיקר להתחיל להתייחס ולעמוד ביעד הזה, ולא לעצור! יהרג ובל יעבור - אנחנו עומדים ביעד הזה. גם אם התקשורת נראית לנו גרועה. אנחנו מוציאים בכל זאת. כי התקשורת החוצה היא כמו שריר.... זה הרגל שאנחנו רוצים לטפח כי הוא משרת אותנו. ואחרי שמרגישים יותר בנוח עם הכמות הנוכחית, אפשר להרים."},
+      {p:"כתבו את מספר התקשורות שאתם רוצים להוציא בחודש, גזרו מתוך זה את המשמעות של כמה תקשורות בשבוע - וקדימה. אתם ממשים את הפעולה הכי חשובה ושהכי תקדם אתכם ואת הפעילות שלכם. בהצלחה!"},
+      {task:true},
+      {theory:["מושג ידוע בתחום הוא “Done is better than perfect”: תוכן שמפורסם, גם אם אינו מושלם, מביא יותר למידה מתוכן מושלם שנשאר בטיוטה.", "כשבוחנים תוכן, כדאי לשאול אם יש לו מטרה ברורה, אם הוא מתאים לקהל, ואם הוא חוזר בקצב קבוע. אלה משפיעים יותר מרזולוציה או מציוד."]}
+    ]},
+    { id:"deadlines", title:"עמידה ביעדים", blocks:[
+      {p:"מעכשיו לא מעניין אתכם האיכות, התגובות, הלייקים... מעניין אתכם רק היעדים."},
+      {v:"37LxkD0bOe8"},
+      {ask:{q:"כתבו כאן את מספר התקשורות שאתם מתחייבים להוציא בחודש:", id:"commit"}},
+      {theory:["מודל SMART לניסוח יעדים, שפותח על ידי ג'ורג' דורן ב-1981, מציע שיעד יהיה ספציפי (Specific), מדיד (Measurable), בר השגה (Achievable), רלוונטי (Relevant) ובעל מועד (Time-bound).", "הבחנה חשובה: יעד הוא פעולה שאתם שולטים בה, כמו מספר פוסטים בשבוע. תוצאה, כמו לייקים או צפיות, מושפעת גם מגורמים שאינם בשליטתכם."]}
+    ]},
+    { id:"clock", title:"השעון השיווקי", blocks:[
+      {p:"הלקוח שלנו צריך אותנו בזמן מאוד מצומצם ומסוים בחיים שלו, לכן אנחנו צריכים להיות זמינים ובתקשורת רציפה איתו."},
+      {p:"הנה ההסבר:"},
+      {v:"yA03QlgsZCk"},
+      {theory:["ככל שלקוח נמצא בשלב מוקדם יותר בהחלטה, כך הוא זקוק למידע רחב ופשוט. לקוח שכבר החליט זקוק לתזכורת ולנוכחות שלכם בזמן הנכון.", "ביטוי מקצועי לכך הוא מודעות מובילה (Top of Mind): המותג שהלקוח נזכר בו ראשון כשהוא זקוק לשירות שאתם מציעים."]}
+    ]},
+    { id:"exposure", title:"עצם החשיפה", blocks:[
+      {p:"אתם חייבים להכיר את הניסוי הזה שעשה רוברט זיונק בשנות ה-60 שגילה לנו את אפקט עצם החשיפה."},
+      {v:"HrYQoSlT9xs"},
+      {p:"האישיות והעסק שלכם זה הסמל שאנחנו רוצים שהלקוח ייראה כמה שיותר פעמים במהלך החיים שלו."},
+      {p:"עכשיו שאתם יודעים שככל שהלקוח ייראה אתכם יותר פעמים ככה הוא יתקרב אליכם יותר - יש סיבה שלא תוציאו תקשורת עם הפנים שלכם כל יום?"}
+    ]}
+  ]},
+
+  { id:"creativity", title:"יצירתיות", blocks:[{v:"xTAk46uU2go"}], lessons:[
+    { id:"nature", title:"הטבע של היצירה", blocks:[
+      {p:"הטבע של היצירה - הדרך שלנו להתפתחות."},
+      {v:"PEnTWnb5up0"},
+      {ask:{q:"כתבו פה (אפשר גם על דף): “אני מקבל את עצמי כמו שאני ואת היצירה שלי בעולם כפי שהיא”", id:"nature"}},
+      {theory:["יצירתיות מתפתחת לרוב בתוך מגבלות. מסגרת ברורה, כמו מספר סרטונים בשבוע או אורך קבוע, מקלה על ההחלטה מה לומר.", "כשמייצרים הרבה, מתרחשת למידה: כל סרטון מלמד משהו על הקהל, ולכן גם תוכן פחות מוצלח מביא ידע שימושי לסרטון הבא."]}
+    ]},
+    { id:"simple", title:"תקשורת פשוטה", blocks:[
+      {p:"תקשורת פשוטה! התוכן שלנו לא צריך להיות מסובך, שלוקח לנו שעות לצלם ולערוך."},
+      {p:"הנה דוגמה לתקשורת יומיומית - שהיא המטרה שלנו לטווח הארוך - ואיך עושים אותה בקלות:"},
+      {v:"q81BVUHBA4s"},
+      {theory:["עמודי תוכן (Content Pillars) הם 3 עד 5 נושאים קבועים שהעסק חוזר אליהם. הם עוזרים לשמור על עקביות ולבנות זהות ברורה בעיני הצופה.", "תוכן פשוט אינו תוכן שטחי. הוא מתמקד במסר אחד, שאפשר להכין במהירות וחוזר באופן צפוי."]}
+    ]},
+    { id:"ideas", title:"מאיפה מביאים רעיונות?", blocks:[
+      {p:"מאיפה לעזאזל מביאים רעיונות? מה אני הולך להגיד לעולם?"},
+      {p:"באופן כללי, אנחנו תמיד יכולים לדבר על השאלות הנפוצות ביותר של הלקוחות, להביא תיעודים של לקוחות מרוצים, ולתת טיפים או פתרונות שעוזרים ללקוחות שלנו."},
+      {p:"אבל הראש שלנו מלא בבלגן! איך תופסים את הרעיונות האלה ומביאים אותם אלינו?"},
+      {p:"או! הדבר שהכי מדכא יצירתיות הוא הביקורתיות... ומחשבות יתר."},
+      {p:"צפו בסרטון הזה ובדף הבא נעשה תרגיל ביחד."},
+      {v:"klBbW6oLISY"},
+      {theory:["ב-1953 ניסח אלכס אוסבורן, מראשי שיטת סיעור המוחות, כללים לסיעור: לדחות שיפוט בזמן היצירה, לכמת רעיונות, ולבנות על רעיונות של אחרים.", "הפרדה בין שלב היצירה לשלב הבחירה מאפשרת לרעיונות לא שגרתיים לצוף, ורק אחר כך בוחרים את הטובים שבהם."]}
+    ]},
+    { id:"exercise", title:"תרגיל: 30 הרעיונות הכי גרועים", blocks:[
+      {v:"tB6ftulvvr8"},
+      {theory:["הגבלת זמן מקלה על יצירה: כשיש מסגרת קצרה, קשה להתעכב על כל רעיון, והמוח עובר בין רעיונות במהירות.", "כתיבה ידנית איטית יותר, וזה לעיתים מאפשר לחשוב לעומק על כל רעיון לפני שממשיכים לבא."]},
+      {p:"הגענו לשלב של התרגיל האולטימטיבי לשליפת רעיונות מן המרחב הקוונטי האינסופי. התרגיל הזה לא מוגבל לרעיונות לסרטונים, אפשר להשתמש בו לכל דבר ביקום, כמו רעיונות לאיך להרוויח כסף בעסק, המצאת מתכונים וטעמים חדשים, ועוד."},
+      {p:"הנה השיטה המלאה, צעד אחר צעד, שתשבור לך את המחסום היצירתי ותעזור לך להכניס כסף לעסק – ומייד."},
+      {h:"לתרגיל הזה קוראים “30 הגרועים בעולם”"},
+      {p:"לפני שממשיכים לקרוא – חוק ראשון וחשוב: בלי לשאול שאלות ובלי לנסות להבין למה - פשוט לעשות!"},
+      {h:"קדימה, הנה ההוראות:"},
+      {p:"הכנה: לוקחים מחברת פיזית וכותבים בראש הדף: “30 הרעיונות הכי גרועים בעולם ל________” 📝. והיום אנחנו עוסקים ברעיונות לסרטונים, אז נכתוב “30 הרעיונות הכי גרועים בעולם לסרטונים לעסק”. אפשר גם להשתמש בתיבת הטקסט פה אם זה יותר נוח לכם."},
+      {p:"ניתוק: שמים את הטלפון במצב “אל תפריע” 📵 ומפעילים טיימר ל-4 דקות בדיוק ⏱️."},
+      {p:"הסערה: בזמן שהשעון רץ, המטרה היא להגיע ל-30 רעיונות. מותר להם להיות הזויים, מטומטמים, יקרים מדי, זולים מדי, קרימינליים, עצלניים או נצלניים... בתרגיל שלנו מותר הכל! החל מ“למכור מוצר במיליון שקל למישהו שלא צריך אותו”, דרך “לגבות כסף על שיחת שלום-שלום בטלפון”, ועד “לשלוח הודעת הונאה במייל סטייל הנסיך מאפריקה”. בלי פילטרים! מה שעולה – נשפך על הדף 🎭🤪. כמה שהספקת ב-4 דקות, הצלחת."},
+      {timer:4},
+      {ask:{q:"כתבו כאן את הרעיונות שלכם:", id:"ideas30"}},
+      {p:"רק לאחר שסיימתם את זה, רשאים להמשיך לקרוא."},
+      {p:"לאחר שהטיימר נגמר, ילחצו על הבא והטקסט ייחשף: עכשיו כשנגמר הזמן והטיימר צלצל, בואו נעבור על הרשימה. מתוך כל הבלגן הזה, מסתתרים כמה רעיונות שהם זהב טהור. בוחרים ומסמנים 3 רעיונות שפתאום מדליקים אתכם ⚡."},
+      {p:"הפעולה: מתוך השלושה האלה, בוחרים ברעיון הכי קל ומהיר לביצוע (למשל: להציע שירות קטן ומהיר ללקוח עבר) – ועושים צעד קטן ראשון כדי לקדם אותו. ממש עכשיו 👣."},
+      {h:"מה הקסם שמפעיל את כל העניין הזה 🌟"},
+      {p:"כאשר אנחנו מאפשרים לעצמנו לחשוב על הרעיונות הכי גרועים, אנחנו משחררים את השוטר הפנימי – זה שמפחד ממה יגידו, מפחד למכור או להיחשף, או חושב שכל מהלך חייב להיות מושלם ומורכב."},
+      {p:"רק כשהביקורתיות הזו מתמוססת, מגלים שבין הרעיונות ה“גרועים” הסתננו רעיונות פשוטים, אמיצים וגאוניים שהיו מתחת לאף שלכם כל הזמן 💎. לפעמים רעיון שנראה לך “חוצפני” הוא בדיוק המוצר שמישהו מחכה לקנות ממך עכשיו."},
+      {p:"נו, איך היה? איזה רעיון נולד לך שם?"},
+      {p:"אשמח מאוד לשמוע ממך בחזרה: איך הייתה החוויה, ואיזה צעד קטן בחרת לעשות היום לקדם את העסק שלך? 💬👇"},
+      {p:"צמיחה מהנה! 🚀🔥"}
+    ]},
+    { id:"judgement", title:"איך מתמודדים עם “מה יגידו”?", blocks:[
+      {p:"“מה יגידו” זה המחסום הכי שכיח שעוצר יצירה. יכול להיות שאלו אנשים קרובים אלינו שיגידו לנו דברים, ואולי זה פידבקיסטים... ואולי זה קולות בתוך הראש שלנו."},
+      {p:"התשובה לכל הדברים האלה זה להתרכז ביעדים שלנו. לגבי הפידבקיסטים, אנחנו אוהבים אותם. זה למה:"},
+      {v:"1Lx3oBQmqY8"},
+      {v:"8ZOj9p_jbTI"},
+      {ask:{q:"שתפו איתי בפידבק שלילי שקיבלתם על משהו שיצרתם. זה יכול להיות על סרטון שהוצאתם, או ציור שציירתם בגיל 5, או על איך שרקדתם במסיבת כיתה.", id:"judgement"}},
+      {theory:["המונח “תסמונת המתחזה” תואר על ידי פוליין קלנס ושזין איימס ב-1978, ותיאר אנשים שלא מאמינים בהישגיהם ומפחדים שיתגלה שהם “מתחזים”. התופעה נפוצה בקרב יוצרים ובעלי עסקים.", "כדי להתמודד, כדאי לשים לב לדפוס: הקול שאומר “מה יגידו” הוא לרוב השערה, לא נתון. בדיקה של התגובות בפועל מפחיתה את המתח."]}
+    ]}
+  ]},
+
+  { id:"filming", title:"צילום", blocks:[{v:"UstpBsBUqYU"}], lessons:[
+    { id:"lens", title:"נקיון העדשה", blocks:[
+      {p:"הכלל הכי חשוב בצילום! לפני כל צילום, אבל כללל צילום - לנגב את העדשה, ואני לא צוחק."},
+      {p:"הטלפון שלכם יכול להפיק צילומים מדהימים וחדים, עם צבעים חיים - אם תקפידו לנגב את העדשה."},
+      {p:"הטלפון שלנו הוא כלי יומיומי, ואנחנו נוגעים בו עם ידיים מלוכלכות ושמנוניות, ועוברים עליו הרבה דברים..."},
+      {p:"עדשה נקייה ותאורה טבעית - תגרום לצופים שלכם לחשוב שצילמתם עם מצלמה יוקרתית."},
+      {v:"XhtAv93jYAY"},
+      {theory:["לכלוך או טביעות אצבע על עדשת הטלפון פוגעים בחדות ובניגודיות, ומתבטאים בהילה או בערפול שאינם קשורים להגדרות המצלמה.", "אור טבעי רך, למשל אור שמגיע מחלון, נותן מעברים עדינים ומחמיא לעור. אור ישיר ממקור יחיד יוצר צללים חדים. שעת הזהב, הזמן אחרי הזריחה או לפני השקיעה, נחשבת לאור הנעים ביותר לצילום חיצוני."]}
+    ]},
+    { id:"composition", title:"קומפוזיציה - הסוד של הצלמים", blocks:[
+      {p:"כשאנחנו מדברים על נראות, צלם, ב-90% מהזמן חושב על קומפוזיציה. והחוק שיש לו בראש הוא חוק השלישים, או במילים אחרות - יחס הזהב."},
+      {p:"אם יש כלל אחד ללמוד בעולם הצילום - זהו. השתמשו בכלל הזה כשאתם מצלמים את הפעילות בעסק או את עצמכם."},
+      {v:"tT4HVNSsnYY"},
+      {v:"usRxFpT6YIc"},
+      {theory:["חוק השלישים מחלק את הפריים לתשעה חלקים שווים בשני קווים אנכיים ושני אופקיים. כדאי להציב את הנושא הראשי על אחד הקווים או בצמתים, כדי לשמור על מתח ויזואלי מאוזן.", "יחס הזהב, בקירוב של 1.618, קרוב מאוד לחוק השלישים בתוצאה הויזואלית. בפועל, שני הכללים משמשים כהנחיה ולא כחוק קבוע. קווים מובילים וחלל פנוי מחזקים את הכיוון ואת הנשימה של הפריים."]}
+    ]},
+    { id:"background", title:"עומק הרקע", blocks:[
+      {p:"לצילום יש השפעה פסיכולוגית על הצופה. אם אנחנו רוצים לעזור לצופה להרגיש נינוח ולהישאר אצלנו בתוך הסרטון, יש טיפ שעוזר לכך, והוא עוזר בעוד כמה דברים..."},
+      {p:"להצטלם כשמאחורינו הפינה של החדר. הנה למה:"},
+      {v:"vDAGrLSM-ZQ"},
+      {theory:["רקע מבולגן מפזר את תשומת הלב של הצופה. רקע פשוט, או רקע עם עומק וטשטוש, מדגיש את האדם או המוצר במרכז הפריים.", "עומק שדה (Depth of Field) הוא טווח הפוקוס בתמונה. מרחק גדול בין הנושא לרקע מטשטש את הרקע ומבודד את הנושא."]}
+    ]},
+    { id:"light", title:"תאורה מיטבית", blocks:[
+      {p:"תאורה טובה היא הרבה יותר חשובה בשביל לייצר צילום איכותי מאשר סוג המצלמה. אבל מה זה אומר?"},
+      {p:"יש אינסוף ידע בתחום התאורה אבל פה אכתב את מה שהכי רלוונטי לנו...."},
+      {p:"שתאורה לא תדאג אתכם, שזה לא ימנע מכם להוציא תקשורות!"},
+      {p:"אבל אם זה משהו שעוצר אתכם, השתמשו בתאורה טבעית, בחוץ או ליד חלון."},
+      {v:"xowO7WAdyAI"}
+    ]}
+  ]},
+
+  { id:"content", title:"תוכן", blocks:[{v:"Xh1xMGzzW-k"}], lessons:[
+    { id:"eye", title:"דברו בגובה העיניים", blocks:[
+      {v:"43QeamrqFq0"},
+      {theory:["זווית מצלמה בגובה העיניים יוצרת תחושה של שוויון וקרבה, ולכן מתאימה לשיחה ישירה עם הצופה.", "זווית מלמטה נתפסת כסמכותית ומרשימה, ואילו זווית מלמעלה מקטינה את הנושא. הבחירה בזווית היא החלטה רגשית לא פחות מאשר טכנית."]}
+    ]},
+    { id:"value", title:"סרטוני ערך", blocks:[
+      {p:"מה זה סרטוני ערך?"},
+      {p:"אנחנו רוצים לתת באהבה ובחינם כמה שיותר מהידע שלנו. למה?"},
+      {p:"צפו בסרטון:"},
+      {v:"l9V88urY3sQ"},
+      {theory:["סרטוני ערך (Value Content) נותנים לצופה מידע או השראה, בלי לבקש דבר בתמורה. הם בונים עניין ואמון לאורך זמן, ולכן כדאי לשלב אותם עם תוכן מכירתי פחות.", "שיטה פשוטה לבדיקת סרטון ערך היא לשאול: מה הצופה יודע אחרי הצפייה שלא ידע לפניה? אם התשובה ברורה, הסרטון מוכן לפרסום."]}
+    ]},
+    { id:"personal", title:"סרטוני חיבור אישי", blocks:[
+      {p:"סרטוני חיבור אישי"},
+      {p:"כמו שאנו מבינים - בני אדם קונים מבני אדם, לכן צילומים של המוצר שלכם לא מספיק. אנחנו רוצים לשתף גם תוכן שמחבר אלינו רגשית."},
+      {v:"lugWm2C-btA"},
+      {theory:["המושג “אינטראקציה פרא-חברתית” (Parasocial Interaction) תואר על ידי דונלד הורטון וריצ'רד וול ב-1956, ומתאר את תחושת הקרבה שצופה מרגיש כלפי אדם שהוא רואה במסך. אנשים סומכים על אנשים שהם מכירים, ולכן פנים מוכרות בתוכן מחזקות אמון.", "סרטון חיבור אישי מתמקד בסיפור, בדילמה או ברגש. מוצר מציג מה הוא עושה, ואדם מציג למה הוא עושה את זה."]}
+    ]}
+  ]},
+
+  { id:"camera", title:"דיבור למצלמה", blocks:[{v:"roR73VfqbgY"}], lessons:[
+    { id:"camera-exercise", title:"תרגיל ההיכרות עם המצלמה", blocks:[
+      {p:"אחד המחסומים הנפוצים של בעלי עסקים עצמאיים מול שיווק זה לעמוד מול מצלמה ולדבר."},
+      {p:"פאדיחות. ייראו אותי. אני אגמגם, זה ייראה גרוע, יצחקו עליי...."},
+      {p:"הנה תרגיל מושלם שעזר לי אישית מאוד להיפתח ולהתיידד עם המצלמה - בלי שאף אחד ייראה."},
+      {v:"4zxjX2VZlpU"},
+      {ask:{q:"בנסיעה הקרובה שלכם, או אם יש לכם הליכה ברגל - נסו את התרגיל הזה, וכתבו לי אישית או בקבוצת הווצאפ אילו תובנות היו לכם מהתרגיל.", id:"camera", noBox:true}},
+      {wa:"share"},
+      {theory:["חשיפה חוזרת למצב מאיים, כשהיא מתרחשת בתנאים בטוחים, מפחיתה את עוצמת התגובה עם הזמן. זהו העיקרון שמאחורי טיפולים חשיפה בפסיכולוגיה.", "כדי להתקדם, כדאי להקליט קצר, לצפות בחיוך, ולחזור על התרגיל. ההתקדמות מגיעה ממספר החזרות, לא מסרטון מושלם אחד."]}
+    ]}
+  ]},
+
+  { id:"editing", title:"עריכה", blocks:[{v:"XRAIQRKW4ok"}], lessons:[
+    { id:"edits", title:"עריכה סופר פשוטה באפליקציית EDITS", blocks:[
+      {p:"עריכה אנחנו עושים פעם אחת, בצורה פשוטה שכל אחד יכול לעשות באפליקציה אחת, ואחת מאוד כיפית."},
+      {p:"לאחר מכן את הקובץ המוכן אנחנו משחררים בכל הרשתות."},
+      {v:"i0GwR0ZwcZk"},
+      {theory:["חיתוך J ו-L (J-cut ו-L-cut) הם טכניקות עריכה שבהן הקול של הקטע הבא נשמע לפני שהתמונה משתנה, או להפך. הן יוצרות זרימה חלקה ומונעות תחושה של קפיצה חדה.", "תחילת הסרטון, שנקראת לעיתים “הוק”, קובעת אם הצופה ימשיך לצפות. כדאי לפתוח במשפט חזק, בתנועה או בשאלה, ולהימנע מהקדמות ארוכות."]}
+    ]},
+    { id:"captions", title:"כתוביות בחינם", blocks:[
+      {p:"כתוביות זה פחות חשוב, אבל המון לקוחות ביקשו ממני ולכן הוספתי את השיעור הזה."},
+      {p:"באפליקציית AutoCap אפשר לעשות כתוביות בחינם. יש עוד הרבה אפליקציות שעוד לא ניסיתי. אבל שווה לכם לנסות."},
+      {v:"1xvKO0T9YPQ"},
+      {theory:["רבים צופים בסרטונים ללא קול, במיוחד ברשתות חברתיות. כתוביות מאפשרות לקהל להבין את התוכן גם בלי קול, ומגדילות את הסיכוי שהצופה יישאר.", "כתוביות טובות קצרות, נקראות בקלות ומסונכרנות לדיבור. כדאי לבדוק את הטקסט לפני הפרסום, כי טעויות תמלול פוגעות באמינות."]}
+    ]}
+  ]},
+
+  { id:"social", title:"רשתות חברתיות", blocks:[{v:"i2bTMeMANzE"}], lessons:[
+    { id:"algorithm", title:"מה זה האלגוריתם הזה?", blocks:[
+      {v:"ZXt0f41UiWw"},
+      {theory:["האלגוריתמים של הרשתות מסננים תוכן לפי אותות כמו זמן צפייה, שיעור ההשארה של הצופים, תגובות, שיתופים והתאמה לתחומי העניין של המשתמש. כל רשת משקללת את האותות האלה אחרת.", "במקום לנחש את האלגוריתם, כדאי להסתכל על הנתונים שהרשת מציגה, ולבדוק אילו סרטונים מחזיקים צופים לאורך זמן."]}
+    ]},
+    { id:"profile", title:"תמונת פרופיל", blocks:[
+      {p:"בני אדם מתחברים וקונים מבני אדם. לכן אני מבקש מכם... שימו תמונה ברורה שלכם בתמונת הפרופיל. לא תמונה רחוקה... תמונה ברורה של הפנים שלכם, שיהיה קל לזהות אתכם. תודה!"},
+      {v:"vO9_oB1F0Ko"},
+      {theory:["תמונת פרופיל ברורה, שבה הפנים גלויות ומוארות היטב, עוזרת לזיהוי מהיר ולבניית אמון. ככל שהתמונה עקבית בכל הרשתות, כך קל יותר לזהות את העסק.", "שם משתמש ותיאור קצר שכוללים מילות מפתח מקצועיות עוזרים לאנשים למצוא את העסק בחיפושים ברשתות."]}
+    ]},
+    { id:"crosspost", title:"Crosspost", blocks:[
+      {p:"מה זה Crosspost - הכפתור שיכול להכפיל, לשלם ולרבע את הצפיות שלכם באינסטגרם ופייסבוק."},
+      {v:"y-9Xa5SoATI"},
+      {theory:["הפצה חוצת פלטפורמות (Cross-posting) מאפשרת להשתמש באותו סרטון בכמה רשתות, אבל כל פלטפורמה מעדיפה פורמט מעט אחר. סרטון אנכי בפורמט 9:16 מתאים לרילס, לשורטס ולטיקטוק.", "שינוי קטן בכיתוב או בכותרת לכל רשת מביא לרוב לתוצאות טובות יותר מפרסום זהה בכל המקומות."]}
+    ]},
+    { id:"reach", title:"כמות חשיפות חודשית מול צפיות", blocks:[
+      {p:"כמות חשיפות חודשית - מול צפיות מסרטון בודד"},
+      {v:"S9KlI2w5J6Y"},
+      {theory:["חשיפות (Impressions) הן מספר הפעמים שתוכן הוצג, כולל חזרות של אותו משתמש. הגעה (Reach) היא מספר המשתמשים הייחודיים שראו את התוכן. ההבדל חשוב, כי חשיפות גבוהות לא אומרות בהכרח שהרבה אנשים שונים ראו את הסרטון.", "צפיות מסרטון בודד מודדות את הפעולה על הסרטון עצמו. להבנה טובה יותר כדאי להסתכל גם על שיעור ההשארה: כמה מהצופים נשארו עד הסוף."]}
+    ]}
+  ]},
+
+  { id:"closing", title:"סיום", blocks:[{v:"x9VAMpwNawY"}, {p:"כל הכבוד שסיימתם את ההדרכה! שלושה דברים לזכור:"}, {li:["לזכור: התקשורת עם העולם היא המינימום, והתדירות חשובה יותר מהאיכות.","לעשות: לכתוב כמה תקשורות אתם מתחייבים להוציא בחודש, ולגזור מזה יעד שבועי.","להתמיד: לא לעצור, גם כשאין לייקים. מעניינים רק היעדים."]}, {p:"אנחנו רוצים להמשיך להתפתח ביחד!"}, {p:"יש לי מלא מתנות בשבילכם בדף הבא"}], lessons:[
+    { id:"finish", title:"שפע ברכות! סיימתם את ההדרכה!", blocks:[
+      {p:"על מנת שנמשיך להתפתח ביחד, אני רוצה לתת לכם באהבה כמה מתנות."},
+      {h:"שיחת ייעוץ מתנה"},
+      {p:"אם עוד לא הכרנו, מגיעה לכם שיחת ייעוץ תוכן ממני בחינם, שיחת וידאו על אחד שבה נבין יחד מה המצב הנוכחי שלכם, מה הצעדים הבאים, ואם יש כלים שחסרים לכם."},
+      {p:"קבעו איתי שיחת ייעוץ פה בלינק, או תיצרו איתי קשר ישיר בטלפון/ווצאפ: 052-8257269"},
+      {booking:true},
+      {p:"הצטרפו אלינו! בקהילה תוכן מנצח יש הכרזות ועדכונים, וגם קבוצה של פירגונים, שבה אפשר להעלות תכנים, להתייעץ, לקבל פידבק ממי שמתמודד עם אותם דברים כמוכם."},
+      {wa:"content"},
+      {h:"ספרו לי איך היה"},
+      {p:"אתם עוזרים לי מאוד להשתפר עם המשובים שלכם. אשמח אם תמלאו את השאלון הקצר הזה כדי שאוכל להמשיך לתת לכם כלים שיעזרו לכם. תודה מראש"},
+      {btn:{show:true, label:"למילוי השאלון", url:"https://form.jotform.com/263403542870051"}},
+      {p:"אני זמין לכם לכל שאלה לגבי התוכן שלכם, ועידוד לשאול בקבוצה כדי שעוד עצמאיים כמוכם יוכלו להחכים בזכותכם. תודה רבה שהצטרפתם אלי, ונתראה בקבוצה."},
+      {p:"אביב נעים"}
+    ]}
+  ]},
+
+  { id:"links", title:"קישורים", hidden:true, lessons:[
+    { id:"consult", title:"שיחת ייעוץ מתנה", blocks:[
+      {p:"אם עוד לא הכרנו, מגיעה לכם שיחת ייעוץ תוכן ממני בחינם, שיחת וידאו אחד על אחד שבה נבין יחד מה המצב הנוכחי שלכם, מה הצעדים הבאים, ואם יש כלים שחסרים לכם."},
+      {p:"קבעו איתי שיחת ייעוץ פה בלינק, או תיצרו איתי קשר ישיר בטלפון/ווצאפ: 052-8257269"},
+      {booking:true}
+    ]},
+    { id:"quiet", title:"הצטרפו לקהילה", blocks:[
+      {p:"הצטרפו אלינו! בקהילה תוכן מנצח יש הכרזות ועדכונים, וגם קבוצה של פירגונים, שבה אפשר להעלות תכנים, להתייעץ, לקבל פידבק ממי שמתמודד עם אותם דברים כמוכם."},
+      {wa:"quiet"}
+    ]},
+    { id:"content-group", title:"תוכן מנצח", blocks:[
+      {p:"תוכן מנצח: קהילה של בעלי עסקים שמשתפים ומפרגנים זה לזה על תכנים שהם מעלים, ועוזרים זה לזה."},
+      {wa:"content"},
+      {p:"אני זמין לכם לכל שאלה לגבי התוכן שלכם, ועידוד לשאול בקבוצה כדי שעוד עצמאיים כמוכם יוכלו להחכים בזכותכם! תודה רבה שהצטרפתם אליי, ונתראה בקבוצה, וב\"ה ניפגש."},
+      {p:"אביב נעים"}
+    ]}
+  ]}
+];
+
+const SHOW_THEORY = false;
+const ORDER = ["welcome","intro","creativity","filming","camera","content","editing","social","closing","links"];
+for (let i = data.length - 1; i >= 0; i--) if (data[i].hidden) data.splice(i, 1);
+data.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+
+const flat = [];
+data.forEach(c => { if (c.blocks) flat.push({c, l:null}); c.lessons.forEach(l => flat.push({c, l})); });
+const lab = e => e.l ? e.l.title : e.c.title;
+const url = e => "#/" + e.c.id + (e.l ? "/" + e.l.id : "");
+
+function route(){
+  const parts = location.hash.replace(/^#\/?/, "").split("/");
+  const c = data.find(x => x.id === parts[0]) || data[0];
+  const l = parts[1] ? c.lessons.find(x => x.id === parts[1]) : null;
+  return {c, l};
+}
+
+function el(tag, attrs, text){
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+const menuBtn = document.getElementById("menuBtn");
+const sideEl = document.getElementById("sidebar");
+menuBtn.addEventListener("click", () => {
+  const open = sideEl.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+  menuBtn.textContent = open ? "סגירת רשימת השיעורים ▴" : "רשימת השיעורים ▾";
+});
+
+function renderSidebar(active){
+  const side = document.getElementById("sidebar");
+  side.innerHTML = "";
+  data.forEach(c => {
+    const box = el("div", {class:"ch"});
+    const head = el("a", {href:"#/" + c.id}, c.title);
+    if (active.c === c && !active.l) head.classList.add("active");
+    box.appendChild(head);
+    const ul = el("ul");
+    c.lessons.forEach(l => {
+      const li = el("li");
+      const a = el("a", {href:"#/" + c.id + "/" + l.id}, l.title);
+      if (active.l === l) a.classList.add("active");
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    side.appendChild(box);
+  });
+}
+
+function renderBlock(b, lessonId){
+  if (b.p !== undefined) return el("p", null, b.p);
+  if (b.h !== undefined) return el("h3", null, b.h);
+  if (b.soon !== undefined) return el("div", {class:"soon"}, b.soon);
+  if (b.v !== undefined){
+    const wrap = el("div", {class:"video"});
+    const f = el("iframe", {
+      src: "https://www.youtube-nocookie.com/embed/" + b.v + "?rel=0&playsinline=1",
+      title: "סרטון",
+      allow: "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+      allowfullscreen: "",
+      referrerpolicy: "strict-origin-when-cross-origin"
+    });
+    wrap.appendChild(f);
+    const holder = el("div");
+    holder.appendChild(wrap);
+    holder.appendChild(el("a", {href:"https://www.youtube.com/watch?v=" + b.v, target:"_blank", rel:"noopener", style:"display:block;margin:-6px 0 14px;color:var(--accent);font-weight:600"}, "לא נטען? לחצו לצפייה ביוטיוב"));
+    return holder;
+  }
+  if (b.li !== undefined){
+    const ul = el("ul");
+    b.li.forEach(t => ul.appendChild(el("li", null, t)));
+    return ul;
+  }
+  if (b.social){
+    const s = el("div", {class:"social"});
+    const ICONS = {
+      "אינסטגרם": '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>',
+      "פייסבוק": '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4H14a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h2.5l.5-4h-3V8.5a.5.5 0 0 1 .5-.5z" fill="currentColor"/></svg>',
+      "יוטיוב": '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#fff"/></svg>',
+      "טיקטוק": '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M14 3c.5 2.5 2.2 4 4.5 4.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
+    };
+    SOCIAL.forEach(([name, url]) => {
+      const a = el("a", {href:url, target:"_blank", rel:"noopener"});
+      a.innerHTML = (ICONS[name] || "") + " " + name;
+      s.appendChild(a);
+    });
+    return s;
+  }
+  if (b.booking){
+    const box = el("div", {class:"box"});
+    box.appendChild(el("p", null, "לקביעת השיחה, בחרו תאריך ושעה פנויים:"));
+    box.appendChild(el("a", {class:"btn", href:BOOKING_URL, target:"_blank", rel:"noopener"}, "לקביעת שיחה"));
+    return box;
+  }
+  if (b.wa){
+    const url = b.wa === "quiet" ? WA_QUIET_URL : b.wa === "share" ? "https://chat.whatsapp.com/Gwoi7tLQ4j6EpExMIcInAz" : WA_CONTENT_URL;
+    const box = el("div", {class:"box"});
+    const waBtn = el("a", {class:"btn", href:url, target:"_blank", rel:"noopener"});
+    waBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:middle"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.5c0 3 2.5 5.5 5.5 6.5l1.2-1.5-2-1-.8.8c-1-.5-2-1.4-2.5-2.5l.8-.8-1-2z" fill="currentColor"/></svg> הצטרפו לקבוצה בווצאפ';
+    box.appendChild(waBtn);
+    return box;
+  }
+  if (b.timer){
+    const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+    const box = el("div", {class:"box"});
+    let left = b.timer * 60;
+    const show = el("p", {style:"font-size:1.6rem;font-weight:700;margin:4px 0"}, fmt(left));
+    const btn = el("button", {type:"button", class:"btn", style:"border:0;cursor:pointer;font:inherit"}, "התחל טיימר");
+    let iv = null;
+    btn.addEventListener("click", () => {
+      if (iv) return;
+      btn.style.display = "none";
+      iv = setInterval(() => {
+        left--;
+        show.textContent = fmt(Math.max(left, 0));
+        if (left <= 0){ clearInterval(iv); show.textContent = "הזמן נגמר!"; }
+      }, 1000);
+    });
+    box.appendChild(show);
+    box.appendChild(btn);
+    return box;
+  }
+  if (b.btn && b.btn.show){
+    const box = el("div", {class:"box"});
+    box.appendChild(el("p", null, b.btn.q || ""));
+    box.appendChild(el("a", {class:"btn", href:b.btn.url, target:"_blank", rel:"noopener"}, b.btn.label));
+    return box;
+  }
+  if (b.ask && b.ask.noBox){ return el("p", null, b.ask.q); }
+  if (b.ask){
+    const box = el("div", {class:"box"});
+    if (b.ask.q) box.appendChild(el("p", null, b.ask.q));
+    const key = "ask-" + lessonId + "-" + (b.ask.id || "x");
+    let saved = "";
+    try { saved = localStorage.getItem(key) || ""; } catch(e){}
+    const ta = el("textarea", {placeholder:"כתבו כאן..."});
+    ta.value = saved;
+    const btn = el("button", {type:"button", class:"btn", style:"border:0;cursor:pointer;margin-top:8px;font:inherit"}, "שליחה");
+    const msg = el("p", {style:"display:none;font-weight:600;color:var(--accent)"}, "תודה");
+    const done = () => { ta.disabled = true; btn.style.display = "none"; msg.style.display = "block"; };
+    btn.addEventListener("click", () => { try { localStorage.setItem(key, ta.value); } catch(e){} done(); });
+    if (saved) done();
+    box.appendChild(ta);
+    box.appendChild(btn);
+    box.appendChild(msg);
+    return box;
+  }
+  if (b.theory && SHOW_THEORY){
+    const tbox = el("div", {class:"box"});
+    b.theory.forEach(t => tbox.appendChild(el("p", null, t)));
+    return tbox;
+  }
+  if (b.task){
+    const box = el("div", {class:"box"});
+    box.appendChild(el("h3", null, "מטלה: כתבו את היעד שלכם"));
+    const key = "task-" + lessonId;
+    const ta = el("textarea", {placeholder:"כתבו כאן..."});
+    try { ta.value = localStorage.getItem(key) || ""; } catch(e){}
+    ta.addEventListener("input", () => { try { localStorage.setItem(key, ta.value); } catch(e){} });
+    box.appendChild(ta);
+    return box;
+  }
+  return el("span");
+}
+
+function render(){
+  const cur = route();
+  renderSidebar(cur);
+  sideEl.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+  menuBtn.textContent = "רשימת השיעורים ▾";
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  if (cur.l){
+    const idx = flat.findIndex(x => x.c === cur.c && x.l === cur.l);
+    main.appendChild(el("p", {class:"crumb"}, cur.c.title));
+    main.appendChild(el("h2", null, cur.l.title));
+    cur.l.blocks.forEach(b => main.appendChild(renderBlock(b, cur.l.id)));
+    const pager = el("div", {class:"pager"});
+    const prev = flat[idx - 1], next = flat[idx + 1];
+    if (prev) pager.appendChild(el("a", {href:url(prev)}, "→ " + lab(prev)));
+    else pager.appendChild(el("span"));
+    if (next) pager.appendChild(el("a", {href:url(next)}, lab(next) + " ←"));
+    main.appendChild(pager);
+  } else {
+    main.appendChild(el("h2", null, cur.c.title));
+    (cur.c.blocks || []).forEach(b => main.appendChild(renderBlock(b, cur.c.id)));
+    const first = cur.c.lessons[0];
+    if (first){
+      const pg = el("div", {class:"pager"});
+      pg.appendChild(el("span"));
+      pg.appendChild(el("a", {href:"#/" + cur.c.id + "/" + first.id}, first.title + " ←"));
+      main.appendChild(pg);
+    }
+  }
+  window.scrollTo(0, 0);
+}
+
+window.addEventListener("hashchange", render);
+if (!location.hash) location.hash = "#/welcome";
+render();
+</script>
+</body>
+</html>
