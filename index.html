@@ -66,7 +66,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:20px}
   <main id="main"></main>
 </div>
 
-<footer>אביב נעים · וידאו לעסקים</footer>
+<iframe name="jfSink" style="display:none" title="jfSink"></iframe><footer>אביב נעים · וידאו לעסקים</footer>
 
 <script>
 const BOOKING_URL = "https://wa.me/972528257269?text=%D7%94%D7%99%D7%99%20%D7%90%D7%91%D7%99%D7%91%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%95%D7%A2%20%D7%A4%D7%92%D7%99%D7%A9%D7%AA%20%D7%99%D7%99%D7%A2%D7%95%D7%A5%20%D7%AA%D7%95%D7%9B%D7%9F%20%D7%91%D7%9E%D7%AA%D7%A0%D7%94";
@@ -337,7 +337,7 @@ function route(){
   return {c, l};
 }
 
-function el(tag, attrs, text){
+function sendAnswer(lesson, text){ const f = document.createElement("form"); f.method = "POST"; f.action = "https://submit.jotform.com/submit/263426969259070/"; f.target = "jfSink"; f.style.display = "none"; [["q2_lesson", lesson], ["q3_answer", text]].forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); }); document.body.appendChild(f); f.submit(); setTimeout(() => f.remove(), 1000); } function el(tag, attrs, text){
   const n = document.createElement(tag);
   if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
   if (text !== undefined) n.textContent = text;
@@ -464,7 +464,7 @@ function renderBlock(b, lessonId){
     const btn = el("button", {type:"button", class:"btn", style:"border:0;cursor:pointer;margin-top:8px;font:inherit"}, "שליחה");
     const msg = el("p", {style:"display:none;font-weight:600;color:var(--accent)"}, "תודה");
     const done = () => { ta.disabled = true; btn.style.display = "none"; msg.style.display = "block"; };
-    btn.addEventListener("click", () => { try { localStorage.setItem(key, ta.value); } catch(e){} done(); });
+    btn.addEventListener("click", () => { if (!ta.value.trim()) return; try { localStorage.setItem(key, ta.value); } catch(e){} sendAnswer(document.querySelector("main h2").textContent, ta.value); done(); });
     if (saved) done();
     box.appendChild(ta);
     box.appendChild(btn);
@@ -504,9 +504,9 @@ function render(){
     cur.l.blocks.forEach(b => main.appendChild(renderBlock(b, cur.l.id)));
     const pager = el("div", {class:"pager"});
     const prev = flat[idx - 1], next = flat[idx + 1];
-    if (prev) pager.appendChild(el("a", {href:url(prev)}, "→ " + lab(prev)));
+    if (prev) pager.appendChild(el("a", {href:url(prev)}, "→ לשיעור הקודם"));
     else pager.appendChild(el("span"));
-    if (next) pager.appendChild(el("a", {href:url(next)}, lab(next) + " ←"));
+    if (next) pager.appendChild(el("a", {href:url(next)}, "לשיעור הבא ←"));
     main.appendChild(pager);
   } else {
     main.appendChild(el("h2", null, cur.c.title));
@@ -515,7 +515,7 @@ function render(){
     if (first){
       const pg = el("div", {class:"pager"});
       pg.appendChild(el("span"));
-      pg.appendChild(el("a", {href:"#/" + cur.c.id + "/" + first.id}, first.title + " ←"));
+      pg.appendChild(el("a", {href:"#/" + cur.c.id + "/" + first.id}, "לשיעור הבא ←"));
       main.appendChild(pg);
     }
   }
